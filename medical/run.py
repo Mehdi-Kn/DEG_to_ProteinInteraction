@@ -92,7 +92,11 @@ pos = {
         component, np.linspace(0, 2 * np.pi, len(component), endpoint=False)
     )
 }
-for u, v, score in H.edges(data="weight"):
+# A subgraph view can iterate nodes in hash order. Keep edge layering stable.
+edges_to_draw = sorted(
+    (min(u, v), max(u, v), w) for u, v, w in H.edges(data="weight")
+)
+for u, v, score in edges_to_draw:
     ax.plot(*zip(pos[u], pos[v]), color="#688594", lw=score * 3, alpha=score, zorder=1)
 for v, pt in pos.items():
     r = catalog.loc[v]
