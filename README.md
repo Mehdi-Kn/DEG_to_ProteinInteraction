@@ -1,22 +1,26 @@
 # **DEG_to_ProteinInteraction**
 
 ## **Overview**
-`DEG_to_ProteinInteraction` is a bioinformatics pipeline designed to construct and analyze protein-protein interaction (PPI) networks starting from a list of differentially expressed genes (DEGs). This workflow integrates transcriptomic data with publicly available protein interaction databases, enabling researchers to uncover key biological insights such as hub proteins, functional modules, and enriched pathways.
 
----
+Can an apparent change in a protein interaction network come entirely from a change in the reporting threshold? This repository contains seven original teaching notes and a runnable, offline example using **fictional** data. The example starts with fixed labels and edges. It makes no database requests.
+
+![Simulated network at three score thresholds. The largest connected group falls from seven labels to four and then three.](results/figures/connectivity.png)
+
+At a minimum score of 60, seven labels form a single connected group and H is isolated. At 70, deleting the C–D bridge separates the two triangles. At 80, G becomes isolated too. The underlying measurements have stayed fixed.
+
+**Interpretation.** Node colors show the direction of the illustrative expression changes. Edges represent a separate, invented source of evidence. The exercise cannot establish physical binding, changes in protein abundance or a mechanism linking the nodes. A disconnected label could simply lack a qualifying edge.
+
+[Example inputs](example_data/) · [Exact counts](results/tables/connectivity.tsv) · [Figure code](example.py) · [Tests](tests/test_example.py)
 
 ## **Features**
-- **Input Support:** Accepts DEGs in CSV format (gene symbols, log2 fold changes, and p-values).
-- **Gene-to-Protein Mapping:** Maps DEGs to UniProt protein identifiers using APIs or annotation tools.
-- **PPI Retrieval:** Queries interaction data from STRING, BioGRID, and other databases.
-- **Network Construction:** Builds and visualizes PPI networks using `networkx` and other tools.
-- **Topology Analysis:** Identifies hub proteins and key network metrics (degree centrality, betweenness, clustering).
-- **Enrichment Analysis:** Performs Gene Ontology (GO) and pathway enrichment analysis.
-- **Interactive Visualization:** Generates interactive network plots for easy interpretation.
 
----
+- Retain all eight labels, including isolates, as the score cutoff changes.
+- Compare edge counts, connected components, largest component size and the number of isolated labels.
+- Check exact results and inclusive threshold behavior in continuous integration.
 
 ## **Pipeline Workflow**
+
+The numbered files are independent teaching snippets. The broader steps below describe a conceptual workflow. Steps 1 and 2 currently contain identical content, so step 2 does not demonstrate identifier mapping. The offline example uses A–H consistently across both inputs and skips mapping and enrichment.
 
 ### **1. Differential Expression Analysis**
 - Input: Raw RNA-Seq count data or preprocessed DEG list.
@@ -76,83 +80,42 @@ cd DEG_to_ProteinInteraction
 ```
 
 ### **Install Dependencies**
-#### Python
-Install the required Python packages:
+
+Use Python 3.12 and a fresh environment. From the repository root on macOS or Linux run
+
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
-
-#### R
-Install the required R packages:
-```R
-install.packages(c("DESeq2", "clusterProfiler", "org.Hs.eg.db", "igraph"))
-```
-
----
 
 ## **Usage**
 
-### **1. Input DEGs**
-Prepare a file (`DEGs.csv`) with the following format:
-```csv
-gene_symbol,log2FoldChange,padj
-TP53,2.5,0.001
-BRCA1,-1.8,0.02
-EGFR,1.2,0.03
-```
-
-### **2. Run the Workflow**
-#### **Python Pipeline**
-Execute the main Python script to map DEGs, retrieve PPI data, and construct the network:
 ```bash
-python run_pipeline.py --input DEGs.csv --output results/
+python example.py
+python -m unittest discover -s tests
 ```
 
-#### **R Scripts**
-If you're using R for differential expression or enrichment analysis:
-```R
-source("run_DESeq2.R")       # For DEG analysis
-source("run_enrichment.R")  # For functional enrichment
-```
-
-### **3. Output Files**
-- **Mapped_DEGs.csv:** Mapped protein identifiers.
-- **PPI_network.tsv:** PPI interactions from STRING or BioGRID.
-- **ppi_network.gml:** Graph file for visualization.
-- **node_centrality.csv:** Network topology metrics.
-- **GO_enrichment.csv:** Enriched biological processes.
-- **Pathway_enrichment.csv:** Enriched pathways.
-
----
+The first command regenerates the table and figure under `results/`. The second checks that isolates count as components and edges exactly at the cutoff stay in the network.
 
 ## **Visualization**
-### Interactive Visualization with `pyvis`:
-```bash
-python visualize_network.py --input PPI_network.tsv --output PPI_network.html
-```
-Open `PPI_network.html` in your browser for exploration.
 
-### Advanced Visualization with Cytoscape:
-1. Import `ppi_network.gml` into Cytoscape.
-2. Apply clustering or enrichment plugins for further analysis.
+Use the same node positions for all three panels. Read the numbers on the edges before you compare colors. A component is a set of labels connected by paths. An isolated label forms a component of size one.
 
----
+**Try it.** Predict the smallest integer cutoff that separates the triangles. Check your reasoning against the [threshold test](tests/test_example.py). Would changing the color of C change the answer?
 
 ## **Example Dataset**
-Example input and output files are provided in the `example_data/` directory:
-- `example_DEGs.csv`
-- `example_PPI_network.tsv`
-- `example_GO_enrichment.csv`
 
----
+- [Illustrative expression values](example_data/example_DEGs.csv) include arbitrary adjusted P values for format demonstration.
+- [Illustrative edges](example_data/example_PPI_network.tsv) have integer scores from 0 to 100.
+- [Data origin and limitations](example_data/README.md) explain the simulation. No GO enrichment was run.
 
 ## **Dependencies**
-- **Python:** `pandas`, `networkx`, `requests`, `pyvis`, `gseapy`
-- **R:** `DESeq2`, `clusterProfiler`, `ReactomePA`, `igraph`
 
----
+Only Matplotlib and Python’s standard library are used by the example. The original notes refer to additional packages and external services. Those steps have not been validated here.
 
-## **PPI Databases Supported**
+## **PPI Databases for further reading**
+
 - **STRING:** [https://string-db.org](https://string-db.org)
 - **BioGRID:** [https://thebiogrid.org](https://thebiogrid.org)
 - **IntAct:** [https://www.ebi.ac.uk/intact](https://www.ebi.ac.uk/intact)
@@ -172,13 +135,7 @@ Contributions are welcome! Submit issues or pull requests to enhance the pipelin
 ---
 
 ## **License**
-This project is licensed under the MIT License.
-
----
-
-## **Acknowledgments**
-- Leveraged APIs and datasets from STRING, UniProt, and public resources.
-- Special thanks to the open-source bioinformatics community.
+This project uses the [MIT License](MIT%20License).
 
 ---
 
@@ -186,9 +143,3 @@ This project is licensed under the MIT License.
 For questions, issues, or suggestions, please contact:
 - **Name**: Knidiri Mehdi
 - **Email**: m.knidiri70@gmail.com
-```
-
----
-
-### Customization
-Replace placeholders (e.g., `yourusername`, `your.email@example.com`) with your details. Let me know if you need help tailoring any part further!
