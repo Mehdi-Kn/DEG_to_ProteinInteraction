@@ -1,5 +1,17 @@
 # **DEG_to_ProteinInteraction**
 
+## Colorectal cancer · From RNA changes to protein associations
+
+Of the 100 leading differentially expressed genes, 86 mapped to human STRING proteins. At a score of 0.40, 41 proteins had a connection and 45 had none. Raising the threshold to 0.70 reduced the largest connected group from 11 proteins to four.
+
+[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/)
+
+![Which proteins appear together?](medical/results/figures/network.png)
+
+---
+
+## Additional teaching material
+
 ## **Overview**
 
 Can an apparent change in a protein interaction network come entirely from a change in the reporting threshold? This repository contains seven original teaching notes and a runnable, offline example using **fictional** data. The example starts with fixed labels and edges. It makes no database requests.
