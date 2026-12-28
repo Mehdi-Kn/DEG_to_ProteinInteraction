@@ -1,34 +1,15 @@
 # **DEG_to_ProteinInteraction**
 
-## Colorectal cancer · From RNA changes to protein associations
+## Worked examples
 
-Of the 100 leading differentially expressed genes, 86 mapped to human STRING proteins. At a score of 0.40, 41 proteins had a connection and 45 had none. Raising the threshold to 0.70 reduced the largest connected group from 11 proteins to four.
+| Example | Starting data | Results |
+|---|---|---|
+| [Colorectal cancer network](examples/colorectal-cancer-network/README.md) | 100 ranked genes and human STRING associations | [Figure guide](examples/colorectal-cancer-network/results/README.md) · [Tables](examples/colorectal-cancer-network/results/tables/) |
+| [Simulated network](examples/simulated-network/README.md) | Eight fictional labels and scored edges | [Plot](examples/simulated-network/results/figures/connectivity.png) · [Table](examples/simulated-network/results/tables/connectivity.tsv) |
 
-[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/)
+[Browse both examples](examples/) · [Medical genomics course](https://mehdi-kn.github.io/genomicslab/website/medical.html)
 
-![Which proteins appear together?](medical/results/figures/network.png)
-
----
-
-## Additional teaching material
-
-## **Overview**
-
-Can an apparent change in a protein interaction network come entirely from a change in the reporting threshold? This repository contains seven original teaching notes and a runnable, offline example using **fictional** data. The example starts with fixed labels and edges. It makes no database requests.
-
-![Simulated network at three score thresholds. The largest connected group falls from seven labels to four and then three.](results/figures/connectivity.png)
-
-At a minimum score of 60, seven labels form a single connected group and H is isolated. At 70, deleting the C–D bridge separates the two triangles. At 80, G becomes isolated too. The underlying measurements have stayed fixed.
-
-**Interpretation.** Node colors show the direction of the illustrative expression changes. Edges represent a separate, invented source of evidence. The exercise cannot establish physical binding, changes in protein abundance or a mechanism linking the nodes. A disconnected label could simply lack a qualifying edge.
-
-[Example inputs](example_data/) · [Exact counts](results/tables/connectivity.tsv) · [Figure code](example.py) · [Tests](tests/test_example.py)
-
-## **Features**
-
-- Retain all eight labels, including isolates, as the score cutoff changes.
-- Compare edge counts, connected components, largest component size and the number of isolated labels.
-- Check exact results and inclusive threshold behavior in continuous integration.
+The automated checks cover both examples. The original workflow below has separate requirements and has not been validated end to end here.
 
 ## **Pipeline Workflow**
 
@@ -82,49 +63,6 @@ The numbered files are independent teaching snippets. The broader steps below de
 - **Output:** Graph files (`PPI_network.html`, `ppi_network.gml`) for network exploration.
 
 ---
-
-## **Installation**
-
-### **Clone Repository**
-```bash
-git clone https://github.com/Mehdi-Kn/DEG_to_ProteinInteraction.git
-cd DEG_to_ProteinInteraction
-```
-
-### **Install Dependencies**
-
-Use Python 3.12 and a fresh environment. From the repository root on macOS or Linux run
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-## **Usage**
-
-```bash
-python example.py
-python -m unittest discover -s tests
-```
-
-The first command regenerates the table and figure under `results/`. The second checks that isolates count as components and edges exactly at the cutoff stay in the network.
-
-## **Visualization**
-
-Use the same node positions for all three panels. Read the numbers on the edges before you compare colors. A component is a set of labels connected by paths. An isolated label forms a component of size one.
-
-**Try it.** Predict the smallest integer cutoff that separates the triangles. Check your reasoning against the [threshold test](tests/test_example.py). Would changing the color of C change the answer?
-
-## **Example Dataset**
-
-- [Illustrative expression values](example_data/example_DEGs.csv) include arbitrary adjusted P values for format demonstration.
-- [Illustrative edges](example_data/example_PPI_network.tsv) have integer scores from 0 to 100.
-- [Data origin and limitations](example_data/README.md) explain the simulation. No GO enrichment was run.
-
-## **Dependencies**
-
-Only Matplotlib and Python’s standard library are used by the example. The original notes refer to additional packages and external services. Those steps have not been validated here.
 
 ## **PPI Databases for further reading**
 

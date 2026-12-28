@@ -1,5 +1,5 @@
 {
-  "source": "STRING 12.5, Homo sapiens. Query list from RNAseq-Pipeline medical/results/tables/top100.tsv, GSE50760.",
+  "source": "STRING 12.5, Homo sapiens. Query list from RNAseq-Pipeline examples/colorectal-cancer/results/tables/top100.tsv, GSE50760.",
   "retrieved_utc": "2026-12-27",
   "terms": "STRING data CC BY 4.0 https://string-db.org/",
   "method": "Functional associations, score >=400, no added nodes. Single preferred mapping per symbol. Retained identifiers and scores only.",

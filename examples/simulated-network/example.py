@@ -22,13 +22,13 @@ POINTS = dict(
 
 
 def load():
-    with (ROOT / "example_data/example_DEGs.csv").open() as stream:
+    with (ROOT / "data/example_DEGs.csv").open() as stream:
         nodes = list(csv.DictReader(stream))
     changes = {r["gene_symbol"]: float(r["log2FoldChange"]) for r in nodes}
     if len(nodes) != len(changes) or set(changes) != set(POINTS):
         raise ValueError("Expected the eight unique example labels")
     edges = {}
-    with (ROOT / "example_data/example_PPI_network.tsv").open() as stream:
+    with (ROOT / "data/example_PPI_network.tsv").open() as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             pair = tuple(sorted([row["left"], row["right"]]))
             score = int(row["score"])

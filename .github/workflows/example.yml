@@ -9,6 +9,9 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/simulated-network
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
